@@ -273,6 +273,64 @@ textarea.fi{min-height:70px;resize:vertical;line-height:1.5;}
 .cmt-meta strong{color:var(--tx2);}
 .cmt-text{font-size:13px;line-height:1.5;}
 .empty{padding:28px;text-align:center;color:var(--tx3);font-size:13px;}
+
+/* ─── TASK DETAIL PANEL (full right panel like ClickUp) ─── */
+.task-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.22);z-index:300;display:none;backdrop-filter:blur(1px);}
+.task-overlay.open{display:flex;align-items:stretch;justify-content:flex-end;}
+.task-panel{width:680px;height:100vh;background:var(--surf);border-left:1px solid var(--bdr);display:flex;flex-direction:column;animation:slin .18s ease;}
+.task-panel-head{padding:14px 20px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:10px;flex-shrink:0;background:var(--surf);}
+.task-panel-body{flex:1;overflow-y:auto;display:flex;flex-direction:column;}
+.task-panel-main{flex:1;padding:20px 24px;border-right:1px solid var(--bdr);min-width:0;}
+.task-panel-activity{width:260px;min-width:260px;border-left:1px solid var(--bdr);display:flex;flex-direction:column;flex-shrink:0;}
+.tpa-head{padding:12px 14px;border-bottom:1px solid var(--bdr);font-size:11px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;}
+.tpa-list{flex:1;overflow-y:auto;padding:8px 0;}
+.tpa-item{padding:8px 14px;font-size:12px;color:var(--tx2);line-height:1.4;border-bottom:1px solid var(--bdr);}
+.tpa-item:last-child{border-bottom:none;}
+.tpa-time{font-size:10px;color:var(--tx3);margin-top:2px;}
+.tpa-cmt{padding:10px 14px;border-top:1px solid var(--bdr);flex-shrink:0;}
+.task-title-input{font-size:22px;font-weight:600;border:none;outline:none;background:transparent;color:var(--tx);width:100%;margin-bottom:16px;letter-spacing:-.4px;resize:none;font-family:'DM Sans',sans-serif;line-height:1.2;}
+.task-field-row{display:grid;grid-template-columns:130px 1fr;align-items:center;padding:6px 0;border-bottom:1px solid var(--bdr);gap:8px;}
+.task-field-row:last-of-type{border-bottom:none;}
+.tfl{font-size:12px;color:var(--tx3);font-weight:500;display:flex;align-items:center;gap:5px;}
+.tfv{font-size:13px;}
+.tfv select,.tfv input[type=date],.tfv input[type=text]{border:none;background:transparent;font-size:13px;color:var(--tx);font-family:'DM Sans',sans-serif;cursor:pointer;outline:none;padding:2px 4px;border-radius:3px;}
+.tfv select:hover,.tfv input:hover{background:var(--surf2);}
+.task-section{margin-top:18px;}
+.task-section-title{font-size:11px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.desc-area{width:100%;border:1px solid transparent;border-radius:var(--rsm);padding:8px;font-size:13px;line-height:1.6;color:var(--tx);font-family:'DM Sans',sans-serif;resize:vertical;min-height:80px;background:transparent;transition:border-color .12s;}
+.desc-area:hover{background:var(--surf2);}
+.desc-area:focus{outline:none;border-color:var(--bdr2);background:var(--surf);}
+.subtask-row{display:flex;align-items:center;gap:8px;padding:6px 4px;border-radius:var(--rsm);transition:background .1s;}
+.subtask-row:hover{background:var(--surf2);}
+.subtask-row:hover .del-btn{opacity:1;}
+.subtask-text{flex:1;font-size:13px;border:none;background:transparent;outline:none;font-family:'DM Sans',sans-serif;color:var(--tx);}
+.subtask-text.done-txt{text-decoration:line-through;color:var(--tx3);}
+.del-btn{opacity:0;background:none;border:none;cursor:pointer;color:var(--tx3);font-size:13px;padding:2px 4px;border-radius:3px;transition:all .1s;}
+.del-btn:hover{background:var(--red-bg);color:var(--red-tx);}
+.checklist-row{display:flex;align-items:center;gap:8px;padding:5px 4px;border-radius:var(--rsm);transition:background .1s;}
+.checklist-row:hover{background:var(--surf2);}
+.checklist-row:hover .del-btn{opacity:1;}
+.cl-text{flex:1;font-size:13px;border:none;background:transparent;outline:none;font-family:'DM Sans',sans-serif;color:var(--tx);}
+.cl-text.done-txt{text-decoration:line-through;color:var(--tx3);}
+.attach-row{display:flex;align-items:center;gap:10px;padding:7px 10px;background:var(--surf2);border-radius:var(--rsm);margin-bottom:6px;transition:background .1s;}
+.attach-row:hover{background:var(--surf3);}
+.attach-row:hover .del-btn{opacity:1;}
+.attach-icon{font-size:18px;flex-shrink:0;}
+.attach-name{flex:1;font-size:13px;font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.attach-meta{font-size:11px;color:var(--tx3);}
+.add-row-btn{display:flex;align-items:center;gap:6px;padding:5px 4px;font-size:12px;color:var(--tx3);cursor:pointer;border-radius:var(--rsm);transition:background .1s;border:none;background:transparent;font-family:'DM Sans',sans-serif;}
+.add-row-btn:hover{background:var(--surf2);color:var(--tx);}
+.cmt-input-row{display:flex;gap:8px;align-items:flex-end;}
+.cmt-area{flex:1;padding:8px 10px;font-size:13px;border:1px solid var(--bdr2);border-radius:var(--rsm);background:var(--surf);color:var(--tx);font-family:'DM Sans',sans-serif;resize:none;outline:none;min-height:44px;line-height:1.4;}
+.cmt-area:focus{border-color:var(--blu);}
+/* Custom stages modal */
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:400;display:none;align-items:center;justify-content:center;backdrop-filter:blur(2px);}
+.modal-ov.open{display:flex;}
+.modal-box{background:var(--surf);border-radius:var(--rlg);width:460px;max-height:80vh;overflow-y:auto;border:1px solid var(--bdr);}
+.modal-head{padding:14px 18px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:8px;}
+.modal-body{padding:18px;}
+.stage-edit-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+
 </style>
 </head>
 <body>
@@ -470,6 +528,7 @@ function fmtDate(d){if(!d)return'—';const[y,m,day]=d.split('-');const mos=['Ja
 
 /* ══════ SIDEBAR ACCOUNTS ══════ */
 function buildAcctNav(){
+  const addBtn=cu&&cu.admin?`<div class="ni" onclick="openCreateSpace()" style="color:var(--tx3);font-style:italic;"><span style='font-size:13px;'>＋</span> New space</div>`:'';
   document.getElementById('acct-nav').innerHTML=ACCTS.map(a=>
     `<div class="ni" data-v="acct-${a.id}" onclick="goNav(this,'acct-${a.id}')"><span style="font-size:13px;">${a.emoji}</span> ${a.name}</div>`
   ).join('');
@@ -571,6 +630,8 @@ function taskRow(t,showOverdue=false){
 /* ══════ ACCOUNT BOARD ══════ */
 function renderAcct(id,c,ta){
   ta.innerHTML=`
+    <button class="btn btn-xs" onclick="openManageStages('${id}')">⚙ Stages</button>
+    ${cu.admin?`<button class="btn btn-xs" onclick="openEditSpace('${id}')">Edit space</button>`:''}
     <button class="btn btn-xs btn-grn" onclick="openNewTaskDr('${id}')">+ Add task</button>`;
   c.innerHTML=`
     <div class="tabs" id="acct-tabs">
@@ -591,7 +652,7 @@ function showAcctBoard(id){
   document.getElementById('acct-body').innerHTML=`
     <div style="display:flex;flex:1;overflow:hidden;min-height:0;">
       <div class="kanban-wrap">
-        ${STAGES.map(s=>{const cards=acctTasks.filter(t=>t.stage===s.id);
+        ${getStages(id).map(s=>{const cards=acctTasks.filter(t=>t.stage===s.id);
           return`<div class="k-col">
             <div class="k-col-head"><div class="k-col-title">${s.label}</div><div class="k-count">${cards.length}</div></div>
             <div class="k-cards">${cards.map(t=>{const m=gT(t.who);const late=isOverdue(t.due);
@@ -858,41 +919,208 @@ function renderPeople(c,ta){
   </div>`;
 }
 
-/* ══════ TASK DRAWER ══════ */
-function openTaskDr(id){
-  const t=tasks.find(t=>t.id===id);if(!t)return;
-  const e=canEdit(t);const a=gA(t.acct);
-  document.getElementById('dt').textContent=t.name;
-  document.getElementById('db').innerHTML=`
-    <div class="fg"><label class="fl">Stage</label>
-      ${e?`<select class="fi" onchange="tasks.find(x=>x.id===${id}).stage=this.value;logAct('Moved &quot;${t.name.substring(0,40)}&quot; → '+this.options[this.selectedIndex].text,'task')">
-        ${STAGES.map(s=>`<option value="${s.id}" ${t.stage===s.id?'selected':''}>${s.label}</option>`).join('')}</select>`:sbadge(t.stage)}
-    </div>
-    <div class="fg"><label class="fl">Account</label><div style="font-size:13px;">${a.emoji} ${a.name}</div></div>
-    <div class="fg"><label class="fl">Assignee</label>
-      ${e?`<select class="fi" onchange="tasks.find(x=>x.id===${id}).who=this.value">${TEAM.map(m=>`<option value="${m.id}" ${t.who===m.id?'selected':''}>${m.name}</option>`).join('')}</select>`:`<div style="display:flex;align-items:center;gap:6px;font-size:13px;">${av(gT(t.who),'av-sm')} ${gT(t.who).name}</div>`}
-    </div>
-    <div class="fg"><label class="fl">Priority</label>
-      ${e?`<select class="fi" onchange="tasks.find(x=>x.id===${id}).pri=this.value"><option value="normal" ${t.pri==='normal'?'selected':''}>Normal</option><option value="high" ${t.pri==='high'?'selected':''}>High</option></select>`:`<span class="badge b-${t.pri}">${t.pri}</span>`}
-    </div>
-    <div class="fi-row">
-      <div class="fg"><label class="fl">Start date</label>${e?`<input type="date" class="fi" value="${t.start||''}" onchange="tasks.find(x=>x.id===${id}).start=this.value">`:`<div style="font-size:13px;">${fmtDate(t.start)}</div>`}</div>
-      <div class="fg"><label class="fl">Due date</label>${e?`<input type="date" class="fi" value="${t.due||''}" onchange="tasks.find(x=>x.id===${id}).due=this.value">`:`<div style="font-size:13px;">${fmtDate(t.due)}</div>`}</div>
-    </div>
-    <div class="divider"></div>
-    <div style="font-size:10px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;">Comments</div>
-    <div id="cmt-list">
-      ${t.cmts.length?t.cmts.map(cm=>`<div class="cmt">${av(gT(cm.u),'av-sm')}<div class="cmt-body"><div class="cmt-meta"><strong>${gT(cm.u).name}</strong> · ${cm.ts}</div><div class="cmt-text">${cm.t}</div></div></div>`).join(''):'<div style="font-size:13px;color:var(--tx3);margin-bottom:10px;">No comments yet.</div>'}
-    </div>
-    <textarea class="fi" id="ci" placeholder="Add a comment…" style="min-height:60px;resize:none;margin-bottom:8px;"></textarea>
-    <div style="display:flex;justify-content:flex-end;"><button class="btn btn-xs btn-dark" onclick="addCmt(${id})">Post comment</button></div>`;
-  openDr();
+/* ══════ TASK DETAIL PANEL ══════ */
+// Ensure tasks have extra fields
+function ensureTaskFields(t){
+  if(!t.desc)t.desc='';
+  if(!t.subtasks)t.subtasks=[];
+  if(!t.checklists)t.checklists=[];
+  if(!t.attachments)t.attachments=[];
+  if(!t.taskLog)t.taskLog=[{u:t.by||'karan',txt:'Created this task',ts:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}];
+  return t;
 }
+function openTaskDr(id){
+  const t=ensureTaskFields(tasks.find(t=>t.id===id));if(!t)return;
+  const e=canEdit(t);const a=gA(t.acct);
+  // Build or show overlay
+  let ov=document.getElementById('task-ov');
+  if(!ov){
+    ov=document.createElement('div');
+    ov.id='task-ov';ov.className='task-overlay';
+    ov.innerHTML=`<div class="task-panel" id="task-panel" onclick="event.stopPropagation()"></div>`;
+    ov.onclick=function(e){if(e.target===ov)closeTaskPanel();};
+    document.body.appendChild(ov);
+  }
+  ov.classList.add('open');
+  const stageOpts=STAGES.map(s=>`<option value="${s.id}" ${t.stage===s.id?'selected':''}>${s.label}</option>`).join('');
+  const memberOpts=TEAM.map(m=>`<option value="${m.id}" ${t.who===m.id?'selected':''}>${m.name}</option>`).join('');
+  const prioOpts=`<option value="normal" ${t.pri==='normal'?'selected':''}>Normal</option><option value="high" ${t.pri==='high'?'selected':''}>High</option>`;
+  document.getElementById('task-panel').innerHTML=`
+    <div class="task-panel-head">
+      <span style="font-size:11px;color:var(--tx3);">${a.emoji} ${a.name}</span>
+      <span style="font-size:11px;color:var(--tx3);margin-left:4px;">/ Task</span>
+      <div style="flex:1;"></div>
+      ${e?`<button class="btn btn-xs btn-red" onclick="deleteTask(${id})">Delete</button>`:''}
+      <button class="btn btn-xs" onclick="closeTaskPanel()">✕ Close</button>
+    </div>
+    <div style="display:flex;flex:1;overflow:hidden;min-height:0;">
+      <div class="task-panel-main">
+        <textarea class="task-title-input" id="tt-${id}" rows="2" ${e?'':'readonly'}>${t.name}</textarea>
+        <div style="background:var(--surf2);border-radius:var(--r);padding:4px 8px;margin-bottom:16px;">
+          <div class="task-field-row">
+            <div class="tfl">📋 Status</div>
+            <div class="tfv">${e?`<select onchange="tasks.find(x=>x.id===${id}).stage=this.value;logAct('Moved to '+this.options[this.selectedIndex].text,'task');refreshTaskActivity(${id})">${stageOpts}</select>`:sbadge(t.stage)}</div>
+          </div>
+          <div class="task-field-row">
+            <div class="tfl">👤 Assignee</div>
+            <div class="tfv">${e?`<select onchange="tasks.find(x=>x.id===${id}).who=this.value">${memberOpts}</select>`:`${gT(t.who).name}`}</div>
+          </div>
+          <div class="task-field-row">
+            <div class="tfl">🚩 Priority</div>
+            <div class="tfv">${e?`<select onchange="tasks.find(x=>x.id===${id}).pri=this.value">${prioOpts}</select>`:t.pri}</div>
+          </div>
+          <div class="task-field-row">
+            <div class="tfl">📅 Start date</div>
+            <div class="tfv">${e?`<input type="date" value="${t.start||''}" onchange="tasks.find(x=>x.id===${id}).start=this.value">`:`${fmtDate(t.start)}`}</div>
+          </div>
+          <div class="task-field-row">
+            <div class="tfl">⏰ Due date</div>
+            <div class="tfv" style="color:${t.due&&t.due<today()?'var(--red)':'inherit'}">${e?`<input type="date" value="${t.due||''}" onchange="tasks.find(x=>x.id===${id}).due=this.value">`:`${fmtDate(t.due)}`}</div>
+          </div>
+        </div>
+
+        <div class="task-section">
+          <div class="task-section-title">📝 Description</div>
+          <textarea class="desc-area" id="desc-${id}" placeholder="Add a description, context or links…" ${e?'':'readonly'} onchange="tasks.find(x=>x.id===${id}).desc=this.value">${t.desc}</textarea>
+        </div>
+
+        <div class="task-section">
+          <div class="task-section-title">✅ Subtasks <span style="font-size:11px;font-weight:400;color:var(--tx3);">${t.subtasks.filter(s=>s.done).length}/${t.subtasks.length} done</span></div>
+          <div id="subtasks-${id}">
+            ${t.subtasks.map((s,i)=>`<div class="subtask-row">
+              <div class="check ${s.done?'done':''}" onclick="toggleSubtask(${id},${i})">${s.done?'✓':''}</div>
+              <input class="subtask-text ${s.done?'done-txt':''}" value="${s.text}" ${e?'':'readonly'} onchange="tasks.find(x=>x.id===${id}).subtasks[${i}].text=this.value">
+              ${e?`<button class="del-btn" onclick="delSubtask(${id},${i})">✕</button>`:''}
+            </div>`).join('')}
+          </div>
+          ${e?`<button class="add-row-btn" onclick="addSubtask(${id})">＋ Add subtask</button>`:''}
+        </div>
+
+        <div class="task-section">
+          <div class="task-section-title">☑️ Checklist</div>
+          ${t.checklists.map((cl,ci)=>`<div style="margin-bottom:12px;">
+            <div style="font-size:12px;font-weight:600;color:var(--tx2);margin-bottom:6px;display:flex;align-items:center;gap:6px;">
+              ${cl.name}
+              <span style="font-size:10px;color:var(--tx3);">${cl.items.filter(i=>i.done).length}/${cl.items.length}</span>
+              ${e?`<button class="del-btn" style="opacity:1;" onclick="delChecklist(${id},${ci})">✕</button>`:''}
+            </div>
+            <div id="cl-${id}-${ci}">
+              ${cl.items.map((item,ii)=>`<div class="checklist-row">
+                <div class="check ${item.done?'done':''}" style="width:15px;height:15px;font-size:9px;" onclick="toggleClItem(${id},${ci},${ii})">${item.done?'✓':''}</div>
+                <input class="cl-text ${item.done?'done-txt':''}" value="${item.text}" ${e?'':'readonly'} onchange="tasks.find(x=>x.id===${id}).checklists[${ci}].items[${ii}].text=this.value">
+                ${e?`<button class="del-btn" onclick="delClItem(${id},${ci},${ii})">✕</button>`:''}
+              </div>`).join('')}
+            </div>
+            ${e?`<button class="add-row-btn" onclick="addClItem(${id},${ci})">＋ Add item</button>`:''}
+          </div>`).join('')}
+          ${e?`<button class="add-row-btn" onclick="addChecklist(${id})">＋ Create checklist</button>`:''}
+        </div>
+
+        <div class="task-section">
+          <div class="task-section-title">📎 Attachments <span style="font-size:11px;font-weight:400;color:var(--tx3);">Links to Drive / Figma / Notion</span></div>
+          <div id="attach-${id}">
+            ${t.attachments.map((att,ai)=>`<div class="attach-row">
+              <div class="attach-icon">${att.icon||'🔗'}</div>
+              <div style="flex:1;min-width:0;">
+                <div class="attach-name">${att.name}</div>
+                <div class="attach-meta">${att.type||'Link'} · Added ${att.added}</div>
+              </div>
+              <a href="${att.url}" target="_blank" class="btn btn-xs">Open ↗</a>
+              ${e?`<button class="del-btn" style="opacity:1;" onclick="delAttach(${id},${ai})">✕</button>`:''}
+            </div>`).join('')}
+          </div>
+          ${e?`<button class="add-row-btn" onclick="addAttach(${id})">＋ Add link / attachment</button>`:''}
+        </div>
+      </div>
+
+      <div class="task-panel-activity" style="display:flex;flex-direction:column;">
+        <div class="tpa-head">Activity</div>
+        <div class="tpa-list" id="tpa-${id}">
+          ${(t.taskLog||[]).slice().reverse().map(l=>`<div class="tpa-item"><div>${gT(l.u).name} ${l.txt}</div><div class="tpa-time">${l.ts}</div></div>`).join('')}
+        </div>
+        <div class="tpa-cmt">
+          <div style="font-size:11px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px;">Comments</div>
+          ${t.cmts.map(cm=>`<div class="cmt" style="margin-bottom:10px;">${av(gT(cm.u),'av-sm')}<div class="cmt-body"><div class="cmt-meta"><strong>${gT(cm.u).name}</strong> · ${cm.ts}</div><div class="cmt-text">${cm.t}</div></div></div>`).join('')}
+          <div class="cmt-input-row">
+            <textarea class="cmt-area" id="ci-${id}" placeholder="Write a comment…" rows="2"></textarea>
+            <button class="btn btn-xs btn-dark" onclick="addCmt(${id})">Post</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  // Save title on blur
+  if(e){
+    const ti=document.getElementById('tt-'+id);
+    if(ti)ti.addEventListener('blur',()=>{tasks.find(x=>x.id===id).name=ti.value.trim()||ti.value;});
+  }
+}
+function closeTaskPanel(){const ov=document.getElementById('task-ov');if(ov)ov.classList.remove('open');renderView(cv);}
+function refreshTaskActivity(id){
+  const t=tasks.find(t=>t.id===id);if(!t)return;
+  const el=document.getElementById('tpa-'+id);
+  if(el)el.innerHTML=(t.taskLog||[]).slice().reverse().map(l=>`<div class="tpa-item"><div>${gT(l.u).name} ${l.txt}</div><div class="tpa-time">${l.ts}</div></div>`).join('');
+}
+function tsNow(){return new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}
 function addCmt(id){
-  const t=tasks.find(t=>t.id===id);const txt=document.getElementById('ci')?.value?.trim();
-  if(!t||!txt)return;t.cmts.push({u:cu.id,t:txt,ts:'just now'});
+  const t=ensureTaskFields(tasks.find(t=>t.id===id));
+  const txt=document.getElementById('ci-'+id)?.value?.trim();
+  if(!t||!txt)return;
+  t.cmts.push({u:cu.id,t:txt,ts:'just now'});
+  t.taskLog.push({u:cu.id,txt:`commented: "${txt.substring(0,50)}"`,ts:tsNow()});
   logAct(`Commented on "${t.name.substring(0,40)}"`, 'task');
   openTaskDr(id);
+}
+function toggleSubtask(id,i){
+  const t=ensureTaskFields(tasks.find(t=>t.id===id));
+  t.subtasks[i].done=!t.subtasks[i].done;
+  t.taskLog.push({u:cu.id,txt:`${t.subtasks[i].done?'completed':'reopened'} subtask "${t.subtasks[i].text.substring(0,30)}"`,ts:tsNow()});
+  openTaskDr(id);
+}
+function delSubtask(id,i){const t=ensureTaskFields(tasks.find(t=>t.id===id));t.subtasks.splice(i,1);openTaskDr(id);}
+function addSubtask(id){
+  const t=ensureTaskFields(tasks.find(t=>t.id===id));
+  t.subtasks.push({text:'New subtask',done:false});
+  openTaskDr(id);
+  setTimeout(()=>{const inputs=document.querySelectorAll(`#subtasks-${id} .subtask-text`);const last=inputs[inputs.length-1];if(last){last.select();}},50);
+}
+function addChecklist(id){
+  const name=prompt('Checklist name (e.g. "Pre-launch checks"):');if(!name)return;
+  const t=ensureTaskFields(tasks.find(t=>t.id===id));
+  t.checklists.push({name,items:[]});
+  t.taskLog.push({u:cu.id,txt:`added checklist "${name}"`,ts:tsNow()});
+  openTaskDr(id);
+}
+function delChecklist(id,ci){const t=ensureTaskFields(tasks.find(t=>t.id===id));t.checklists.splice(ci,1);openTaskDr(id);}
+function addClItem(id,ci){
+  const t=ensureTaskFields(tasks.find(t=>t.id===id));
+  t.checklists[ci].items.push({text:'New item',done:false});
+  openTaskDr(id);
+  setTimeout(()=>{const inputs=document.querySelectorAll(`#cl-${id}-${ci} .cl-text`);const last=inputs[inputs.length-1];if(last)last.select();},50);
+}
+function delClItem(id,ci,ii){const t=ensureTaskFields(tasks.find(t=>t.id===id));t.checklists[ci].items.splice(ii,1);openTaskDr(id);}
+function toggleClItem(id,ci,ii){const t=ensureTaskFields(tasks.find(t=>t.id===id));t.checklists[ci].items[ii].done=!t.checklists[ci].items[ii].done;openTaskDr(id);}
+function addAttach(id){
+  const t=ensureTaskFields(tasks.find(t=>t.id===id));
+  const name=prompt('Name for this attachment (e.g. "Creative Brief v2"):');if(!name)return;
+  const url=prompt('Paste the URL (Google Drive, Figma, Notion, etc.):');if(!url)return;
+  const typeMap={'figma.com':'Figma','docs.google':'Google Doc','drive.google':'Google Drive','notion.so':'Notion','sheets.google':'Google Sheet','slides.google':'Google Slides'};
+  let type='Link',icon='🔗';
+  for(const[k,v] of Object.entries(typeMap)){if(url.includes(k)){type=v;break;}}
+  if(type==='Figma')icon='🎨';else if(type.includes('Google'))icon='📁';else if(type==='Notion')icon='📓';
+  t.attachments.push({name,url,type,icon,added:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'})});
+  t.taskLog.push({u:cu.id,txt:`attached "${name}"`,ts:tsNow()});
+  logAct(`Attached "${name}" to task "${t.name.substring(0,30)}"`, 'doc');
+  openTaskDr(id);
+}
+function delAttach(id,ai){
+  const t=ensureTaskFields(tasks.find(t=>t.id===id));
+  if(!confirm('Remove this attachment?'))return;
+  t.attachments.splice(ai,1);openTaskDr(id);
+}
+function deleteTask(id){
+  if(!confirm('Delete this task? This cannot be undone.'))return;
+  const idx=tasks.findIndex(t=>t.id===id);if(idx>-1)tasks.splice(idx,1);
+  closeTaskPanel();renderView(cv);
 }
 
 /* ══════ PITCH DRAWER ══════ */
@@ -1134,6 +1362,110 @@ function swUser(id){
 /* ══════ DRAWER ══════ */
 function openDr(){document.getElementById('ov').classList.add('open');}
 function closeDr(e){if(!e||e.target===document.getElementById('ov'))document.getElementById('ov').classList.remove('open');}
+
+
+/* ══════ CUSTOM STAGES PER ACCOUNT ══════ */
+let customStages={};  // acctId -> [{id,label}]
+function getStages(acctId){return customStages[acctId]||STAGES;}
+
+function openManageStages(acctId){
+  if(!cu.admin&&!cu.lead){alert('Account leads and above can customise stages.');return;}
+  const a=gA(acctId);
+  const stages=getStages(acctId);
+  let ov=document.getElementById('modal-ov');
+  if(!ov){ov=document.createElement('div');ov.id='modal-ov';ov.className='modal-ov';ov.innerHTML='<div class="modal-box" onclick="event.stopPropagation()"><div class="modal-head"><div style="font-size:14px;font-weight:600;flex:1;">Customise stages — '+a.name+'</div><button class="btn btn-xs" onclick="closeModal()">✕</button></div><div class="modal-body" id="modal-body"></div></div>';ov.onclick=function(e){if(e.target===ov)closeModal();};document.body.appendChild(ov);}
+  ov.classList.add('open');
+  document.getElementById('modal-body').innerHTML=`
+    <div style="font-size:12px;color:var(--tx3);margin-bottom:12px;">Drag to reorder. Changes apply to this account's board only.</div>
+    <div id="stages-list">
+      ${stages.map((s,i)=>`<div class="stage-edit-row" data-i="${i}">
+        <input class="fi" style="flex:1;" value="${s.label}" id="sl-${acctId}-${i}" onchange="updateStageName('${acctId}',${i},this.value)">
+        ${stages.length>2?`<button class="btn btn-xs btn-red" onclick="delStage('${acctId}',${i})">✕</button>`:''}
+      </div>`).join('')}
+    </div>
+    <button class="add-row-btn" onclick="addStage('${acctId}')">＋ Add stage</button>
+    <div class="divider"></div>
+    <div style="display:flex;justify-content:flex-end;"><button class="btn btn-sm btn-dark" onclick="closeModal();showAcctBoard('${acctId}')">Done</button></div>`;
+}
+function updateStageName(acctId,i,val){
+  if(!customStages[acctId])customStages[acctId]=JSON.parse(JSON.stringify(STAGES));
+  customStages[acctId][i].label=val;
+}
+function addStage(acctId){
+  if(!customStages[acctId])customStages[acctId]=JSON.parse(JSON.stringify(STAGES));
+  const id='custom_'+Date.now();
+  customStages[acctId].push({id,label:'New stage'});
+  openManageStages(acctId);
+}
+function delStage(acctId,i){
+  if(!customStages[acctId])customStages[acctId]=JSON.parse(JSON.stringify(STAGES));
+  customStages[acctId].splice(i,1);
+  openManageStages(acctId);
+}
+function closeModal(){const ov=document.getElementById('modal-ov');if(ov)ov.classList.remove('open');}
+
+/* ══════ CREATE / EDIT / DELETE SPACE ══════ */
+function openCreateSpace(){
+  if(!cu.admin){alert('Only Karan (COO) can create new spaces.');return;}
+  let ov=document.getElementById('modal-ov');
+  if(!ov){ov=document.createElement('div');ov.id='modal-ov';ov.className='modal-ov';ov.innerHTML='<div class="modal-box" onclick="event.stopPropagation()"><div class="modal-head"><div style="font-size:14px;font-weight:600;flex:1;"></div><button class="btn btn-xs" onclick="closeModal()">✕</button></div><div class="modal-body" id="modal-body"></div></div>';ov.onclick=function(e){if(e.target===ov)closeModal();};document.body.appendChild(ov);}
+  document.querySelector('#modal-ov .modal-head div').textContent='Create new account space';
+  ov.classList.add('open');
+  document.getElementById('modal-body').innerHTML=`
+    <div class="fg"><label class="fl">Client / Account name</label><input class="fi" id="ns-name" placeholder="e.g. Zomato"></div>
+    <div class="fg"><label class="fl">Emoji icon</label><input class="fi" id="ns-emoji" placeholder="e.g. 🍕" style="font-size:20px;" maxlength="2" value="📋"></div>
+    <div class="fg"><label class="fl">Type / Mandate</label><input class="fi" id="ns-type" placeholder="e.g. Performance + Influencer"></div>
+    <div class="fg"><label class="fl">Account lead</label><select class="fi" id="ns-lead">${TEAM.filter(m=>m.lead).map(m=>`<option value="${m.id}">${m.name}</option>`).join('')}</select></div>
+    <div class="fg"><label class="fl">Avatar colour</label><select class="fi" id="ns-color">${['av-g','av-b','av-a','av-p','av-r','av-k'].map(c=>`<option value="${c}">${c.replace('av-','')}</option>`).join('')}</select></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn btn-sm" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-sm btn-dark" onclick="createSpace()">Create space</button>
+    </div>`;
+}
+function createSpace(){
+  const name=document.getElementById('ns-name')?.value?.trim();if(!name)return;
+  const id=name.toLowerCase().replace(/\s+/g,'_').replace(/[^a-z0-9_]/g,'')+'_'+Date.now();
+  const newAcct={id,name,type:document.getElementById('ns-type').value||'New mandate',lead:document.getElementById('ns-lead').value,emoji:document.getElementById('ns-emoji').value||'📋',color:document.getElementById('ns-color').value};
+  ACCTS.push(newAcct);
+  logAct(`Created new space: ${name}`,'announce');
+  closeModal();buildAcctNav();
+  // Navigate to new space
+  const navEl=document.querySelector(`[data-v="acct-${id}"]`);
+  if(navEl)goNav(navEl,'acct-'+id);
+}
+function openEditSpace(acctId){
+  if(!cu.admin){alert('Only Karan (COO) can edit spaces.');return;}
+  const a=gA(acctId);
+  let ov=document.getElementById('modal-ov');
+  if(!ov){ov=document.createElement('div');ov.id='modal-ov';ov.className='modal-ov';ov.innerHTML='<div class="modal-box" onclick="event.stopPropagation()"><div class="modal-head"><div style="font-size:14px;font-weight:600;flex:1;"></div><button class="btn btn-xs" onclick="closeModal()">✕</button></div><div class="modal-body" id="modal-body"></div></div>';ov.onclick=function(e){if(e.target===ov)closeModal();};document.body.appendChild(ov);}
+  document.querySelector('#modal-ov .modal-head div').textContent='Edit space: '+a.name;
+  ov.classList.add('open');
+  document.getElementById('modal-body').innerHTML=`
+    <div class="fg"><label class="fl">Account name</label><input class="fi" id="es-name" value="${a.name}"></div>
+    <div class="fg"><label class="fl">Emoji</label><input class="fi" id="es-emoji" value="${a.emoji}" style="font-size:20px;" maxlength="2"></div>
+    <div class="fg"><label class="fl">Type / Mandate</label><input class="fi" id="es-type" value="${a.type}"></div>
+    <div class="fg"><label class="fl">Account lead</label><select class="fi" id="es-lead">${TEAM.filter(m=>m.lead).map(m=>`<option value="${m.id}" ${a.lead===m.id?'selected':''}>${m.name}</option>`).join('')}</select></div>
+    <div class="divider"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn btn-sm btn-red" onclick="deleteSpace('${acctId}')">Delete space</button>
+      <button class="btn btn-sm" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-sm btn-dark" onclick="saveSpace('${acctId}')">Save</button>
+    </div>`;
+}
+function saveSpace(id){
+  const a=ACCTS.find(a=>a.id===id);if(!a)return;
+  a.name=document.getElementById('es-name').value.trim()||a.name;
+  a.emoji=document.getElementById('es-emoji').value||a.emoji;
+  a.type=document.getElementById('es-type').value.trim()||a.type;
+  a.lead=document.getElementById('es-lead').value;
+  closeModal();buildAcctNav();renderView('acct-'+id);
+}
+function deleteSpace(id){
+  if(!confirm('Delete this space and all its tasks? This cannot be undone.'))return;
+  const idx=ACCTS.findIndex(a=>a.id===id);if(idx>-1)ACCTS.splice(idx,1);
+  tasks=tasks.filter(t=>t.acct!==id);
+  closeModal();buildAcctNav();goNav(document.querySelector('[data-v="dashboard"]'),'dashboard');
+}
 
 /* ══════ INIT ══════ */
 buildAcctNav();
